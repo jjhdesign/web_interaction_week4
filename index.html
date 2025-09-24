@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="kr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      p {
+        margin: 0;
+      }
+      .title {
+        background-color: rgb(46, 46, 46);
+        width: 37vw;
+        border-radius: 0.5vw;
+        margin: auto;
+        padding-top: 0.01vw;
+        padding-bottom: 0.01vw;
+        margin-bottom: 2vw;
+        background-color: rgb(240, 240, 240);
+        outline: solid 0.2vw rgb(173, 173, 173);
+      }
+
+      .card {
+        margin: auto;
+        padding: 3vw;
+        background-color: rgb(255, 255, 255);
+        width: 28vw;
+        height: 45vw;
+        border-radius: 1vw;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19);
+      }
+
+      .innercard {
+        position: relative;
+        text-align: center;
+        height: 100%;
+      }
+
+      .img-container {
+        margin: auto;
+        width: 18vw;
+        height: 18vw;
+        overflow: hidden;
+        border-radius: 50%;
+      }
+
+      .img {
+        width: 100%;
+        object-fit: cover;
+      }
+      .name {
+        margin-top: 1vw;
+        font-size: 3.5vw;
+      }
+      .bio {
+        margin-top: 1vw;
+        font-size: 1.2vw;
+        color: rgb(46, 46, 46);
+      }
+
+      .date {
+        position: absolute;
+        bottom: 1vw;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1vw;
+        color: rgb(100, 100, 100);
+      }
+      .input-container {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 2vw;
+        padding: 2vw;
+        background-color: rgb(240, 240, 240);
+        border-radius: 0.8vw;
+        outline: solid 0.2vw rgb(173, 173, 173);
+        margin-bottom: 2vw;
+      }
+
+      .t {
+        padding: 0.6vw 1vw 0.6vw 1vw;
+        margin-top: 1vw;
+        outline: solid 0.1vw rgb(173, 173, 173);
+        width: 30vw;
+        border-radius: 0.4vw;
+      }
+
+      .t2 {
+        padding: 0.6vw 1vw 0.6vw 1vw;
+        margin-top: 1vw;
+        outline: solid 0.1vw rgb(173, 173, 173);
+        width: 30vw;
+        border-radius: 0.4vw;
+      }
+
+      .c {
+        margin-top: 1vw;
+        outline: solid 0.16vw rgb(173, 173, 173);
+        width: 32.16vw;
+        border-radius: 0.4vw;
+      }
+
+      .d {
+        padding: 0.6vw 1vw 0.6vw 1vw;
+        margin-top: 1vw;
+        outline: solid 0.1vw rgb(173, 173, 173);
+        width: 30vw;
+        border-radius: 0.4vw;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">
+      <p
+        style="
+          font-size: 2vw;
+          text-align: center;
+          margin-top: 2vw;
+          margin-bottom: 0.5vw;
+        "
+      >
+        명함 만들기
+      </p>
+      <p style="font-size: 1vw; text-align: center; margin-bottom: 3vw">
+        나를 소개하는 카드를 만들어봅시다
+      </p>
+    </div>
+    <div class="card" id="card">
+      <div class="innercard">
+        <div class="img-container">
+          <img src="1.png" class="img" id="i2" />
+        </div>
+        <p class="name" id="n">이름</p>
+        <p class="bio" id="b">자기소개</p>
+        <p class="date" id="date">생성 일자</p>
+      </div>
+    </div>
+    <div class="input-container">
+      <input id="i" type="file" accept="image/*" /> <br />
+      <input id="t" type="text" value="이름" class="t" /> <br />
+      <input id="t2" type="text" value="자기소개" class="t2" /> <br />
+      <input id="c" type="color" value="#0000ff" class="c" /> <br />
+      <input id="d" type="date" value="2025-09-17" class="d" /> <br />
+      <div id="monitor" style="font-size: 4rem"></div>
+    </div>
+
+    <script>
+      i.oninput = function () {
+        const file = i.files[0];
+        if (file) {
+          const url = URL.createObjectURL(file);
+          i2.src = url;
+        }
+      };
+
+      t.oninput = function () {
+        n.innerHTML = t.value;
+      };
+      t2.oninput = function () {
+        b.innerHTML = t2.value;
+      };
+      c.oninput = function () {
+        card.style.backgroundColor = c.value;
+      };
+      d.onchange = function () {
+        date.innerHTML = d.value + "에 생성됨.";
+      };
+    </script>
+  </body>
+</html>
